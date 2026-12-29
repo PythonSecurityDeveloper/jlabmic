@@ -167,6 +167,40 @@ button:disabled {
   line-height: 1.45;
 }
 
+.arm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.btn-arm {
+  flex: 0 0 auto;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.btn-arm.is-armed {
+  border-color: color-mix(in srgb, var(--wave) 55%, var(--border));
+  color: var(--wave);
+  background: color-mix(in srgb, var(--wave) 12%, transparent);
+}
+
+.arm-status {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.arm-status.ok {
+  color: var(--wave);
+}
+
+.arm-status.bad {
+  color: var(--hot);
+}
+
 .meter-head {
   display: flex;
   align-items: baseline;
