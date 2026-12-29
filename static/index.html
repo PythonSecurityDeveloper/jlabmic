@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open Lid — Piano desk for JBuds Talk</title>
+    <meta
+      name="description"
+      content="Record piano with the JLab JBuds Talk. Live dBFS meters and a waveform that marks the −24 to −6 sweet spot."
+    />
+    <meta name="theme-color" content="#12100e" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@380;500;620&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <div class="header-inner">
+          <div>
+            <p class="eyebrow">JBuds Talk · piano desk</p>
+            <h1 class="title">Open Lid</h1>
+          </div>
+          <p class="lede">
+            Record the piano, keep every take, and see when the level leaves the recommended band.
+          </p>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <section class="card">
+            <label class="label" for="device">Microphone</label>
+            <select id="device" class="select"></select>
+            <p id="device-hint" class="hint">
+              Plug in the JBuds Talk, then arm the mic so the browser can list it.
+            </p>
+          </section>
+
+          <section class="card">
+            <div class="meter-head">
+              <p class="label">Level</p>
+              <p class="meter-readout">
+                <span id="peak-db" class="meter-value">—</span>
+                <span class="meter-unit">dBFS pk</span>
+              </p>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div class="meter-band"></div>
+              <div id="rms-bar" class="meter-rms"></div>
+              <div id="peak-mark" class="meter-peak"></div>
+            </div>
+            <div class="meter-scale">
+              <span>−60</span>
+              <span class="good">−24 to −6</span>
+              <span>0</span>
+            </div>
+            <p class="hint">
+              RMS <span id="rms-db">—</span> · sweet spot is the green band. Below −24 or above −6 the
+              waveform eases toward red.
+            </p>
+          </section>
+
+          <section class="card">
+            <div class="card-title-row">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9Z"
+                />
+              </svg>
+              <span>Zero-latency monitor</span>
+            </div>
+            <p class="hint">
+              Plug closed-back headphones into the mic’s 3.5 mm jack and listen there. This page’s meter is for
+              level, not for playing along — computer monitoring adds delay. Speakers off. Gain is on the mic
+              (green LED); aim peaks inside −24 to −6 dBFS.
+            </p>
+          </section>
+        </aside>
+
+        <section class="stage">
+          <div class="card stage-card">
+            <div class="stage-head">
+              <div>
+                <p class="label" id="stage-label">Ready</p>
+                <p class="stage-name" id="stage-name">No take selected</p>
+              </div>
+              <div class="stage-meta">
+                <span id="peak-badge" class="badge">Peak — dBFS</span>
+                <span id="clock" class="clock">0:00</span>
+              </div>
+            </div>
+
+            <div class="wave-wrap">
+              <canvas id="wave" height="168"></canvas>
+              <div id="live-chip" class="live-chip hidden"></div>
+            </div>
+
+            <div class="legend">
+              <span><i class="dot ink"></i> silence</span>
+              <span><i class="dot wave"></i> −24 to −6</span>
+              <span><i class="dot hot"></i> quiet or hot</span>
+            </div>
+
+            <p id="error" class="error hidden" role="alert"></p>
+
+            <div class="transport">
+              <button type="button" id="btn-record" class="btn btn-primary">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2Z"
+                  />
+                </svg>
+                Record piano
+              </button>
+              <button type="button" id="btn-play" class="btn btn-ghost" disabled>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M8 5v14l11-7L8 5Z" />
+                </svg>
+                Play
+              </button>
+            </div>
+          </div>
+
+          <ul id="takes" class="takes"></ul>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
