@@ -37,8 +37,20 @@
           <section class="card">
             <label class="label" for="device">Microphone</label>
             <select id="device" class="select"></select>
+            <div class="arm-row">
+              <button type="button" id="btn-arm" class="btn btn-ghost btn-arm">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2Z"
+                  />
+                </svg>
+                Arm microphone
+              </button>
+              <span id="arm-status" class="arm-status">Permission not requested</span>
+            </div>
             <p id="device-hint" class="hint">
-              Plug in the JBuds Talk, then arm the mic so the browser can list it.
+              Click <strong>Arm microphone</strong> to allow access. The browser only shows the permission prompt after that click.
             </p>
           </section>
 
@@ -62,12 +74,12 @@
             </div>
             <p class="hint">
               RMS <span id="rms-db">—</span> · sweet spot is the green band. Below −24 or above −6 the
-              waveform eases toward red.
+              waveform shifts toward red.
             </p>
           </section>
 
-          <section class="card">
-            <div class="card-title-row">
+          <section class="card tip-card">
+            <div class="tip-head">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="currentColor"
